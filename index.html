@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CU Let - 中華民國儲蓄互助協會共同購買平台</title>
+    <!-- 引入 Google Fonts: Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: #2c7a7b;
+            --primary-dark: #235e5f;
             --secondary-color: #edf2f7;
             --accent-color: #f6ad55;
             --text-color: #2d3748;
+            --text-muted: #718096;
             --bg-color: #f7fafc;
+            --glass: rgba(255, 255, 255, 0.9);
         }
 
         * {
@@ -20,219 +25,353 @@
         }
 
         body {
-            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            font-family: 'Noto Sans TC', sans-serif;
             line-height: 1.6;
             color: var(--text-color);
             background-color: var(--bg-color);
+            overflow-x: hidden;
         }
 
+        /* 導覽列：毛玻璃效果 */
         header {
-            background-color: white;
+            background-color: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             padding: 1rem 5%;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             position: sticky;
             top: 0;
             z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.3s;
         }
 
         .logo {
             font-size: 1.5rem;
-            font-weight: bold;
+            font-weight: 700;
             color: var(--primary-color);
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         nav {
             display: flex;
-            gap: 1.5rem;
+            gap: 2rem;
         }
 
         nav a {
             text-decoration: none;
             color: var(--text-color);
             font-weight: 500;
+            font-size: 1rem;
             transition: color 0.3s;
+            position: relative;
         }
 
         nav a:hover {
             color: var(--primary-color);
         }
 
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero 區塊 */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80');
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80');
             background-size: cover;
             background-position: center;
             color: white;
-            padding: 6rem 5%;
+            padding: 8rem 5%;
             text-align: center;
+            margin-bottom: 0;
         }
 
         .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             max-width: 800px;
             margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.8;
         }
 
-        .container {
+        /* 數據統計區 */
+        .stats-bar {
+            background-color: var(--primary-color);
+            color: white;
             padding: 3rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 0.5rem; }
+        .stat-item p { font-size: 1.1rem; opacity: 0.9; font-weight: 300; }
+
+        /* 核心價值 */
+        .why-section {
+            padding: 6rem 5%;
+            background-color: white;
+            text-align: center;
         }
 
         .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            font-size: 2rem;
+            font-size: 2.25rem;
             color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
         }
 
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .why-card {
+            padding: 2rem;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .why-card:hover { transform: translateY(-10px); }
+        .why-icon { font-size: 3.5rem; margin-bottom: 1.5rem; display: block; }
+        .why-card h4 { font-size: 1.4rem; margin-bottom: 1rem; }
+        .why-card p { color: var(--text-muted); text-align: justify; }
+
+        /* 容器 */
+        .container {
+            padding: 5rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* 分類網格 */
         .categories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 1.5rem;
-            margin-bottom: 4rem;
+            margin-bottom: 5rem;
         }
 
         .category-card {
             background: white;
-            padding: 2rem 1.5rem;
-            border-radius: 8px;
+            padding: 2rem 1rem;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
-            border: 2px solid transparent;
+            border: 1px solid #eee;
         }
 
         .category-card:hover {
             transform: translateY(-5px);
-            background-color: var(--secondary-color);
+            background-color: var(--primary-color);
+            color: white;
             border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(44, 122, 123, 0.3);
         }
 
+        /* 商品網格 */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            min-height: 200px;
+            gap: 2.5rem;
         }
 
         .product-card {
             background: white;
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
         }
 
         .product-card:hover {
-            transform: scale(1.02);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
         }
 
         .product-image {
-            height: 220px;
-            background-color: #eee;
+            height: 240px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
         }
 
         .product-info {
             padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .product-tag {
-            background-color: var(--accent-color);
-            color: white;
+            font-size: 0.75rem;
+            color: var(--primary-color);
+            background-color: var(--secondary-color);
             padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            display: inline-block;
-            margin-bottom: 0.5rem;
+            border-radius: 20px;
+            width: fit-content;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
         }
 
         .product-name {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            color: var(--text-color);
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
         }
 
         .product-desc {
+            color: var(--text-muted);
             font-size: 0.9rem;
-            color: #718096;
-            margin-bottom: 1rem;
-            line-height: 1.5;
+            margin-bottom: 1.5rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            line-height: 1.6;
         }
 
         .product-price {
-            color: var(--primary-color);
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 800;
+            color: var(--primary-color);
+            margin-top: auto;
         }
 
+        /* 滾動動畫輔助類 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 頁面切換相關 */
         .back-btn {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1rem;
-            margin-bottom: 2rem;
-            transition: background 0.3s;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            transition: all 0.3s;
         }
 
         .back-btn:hover {
-            background-color: #235e5f;
+            background-color: var(--primary-color);
+            color: white;
         }
+
+        /* 浮動按鈕 */
+        .cta-floating {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .cta-floating:hover { transform: scale(1.1) rotate(10deg); }
 
         footer {
-            background-color: #2d3748;
+            background-color: #1a202c;
             color: white;
-            padding: 4rem 5% 2rem;
+            padding: 5rem 5% 3rem;
         }
 
-        .footer-content {
+        .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            margin-bottom: 3rem;
         }
 
-        .footer-info h3 {
-            margin-bottom: 1rem;
+        .footer-col h4 {
             color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
         }
+
+        .footer-col p { opacity: 0.8; margin-bottom: 0.8rem; font-weight: 300; }
 
         .footer-bottom {
-            border-top: 1px solid #4a5568;
+            border-top: 1px solid rgba(255,255,255,0.1);
             padding-top: 2rem;
             text-align: center;
-            font-size: 0.9rem;
-            color: #a0aec0;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
+            font-size: 0.85rem;
+            color: #718096;
         }
 
         @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
             nav { display: none; }
-            .mobile-menu-btn { display: block; }
-            .hero h1 { font-size: 1.8rem; }
+            .cta-floating { bottom: 20px; right: 20px; }
         }
     </style>
 </head>
@@ -246,18 +385,60 @@
         <a href="#featured" onclick="showHome()">熱門推薦</a>
         <a href="#contact">聯絡我們</a>
     </nav>
-    <div class="mobile-menu-btn">☰</div>
+    <div style="font-size: 1.5rem; cursor: pointer; display: none;" class="mobile-toggle">☰</div>
 </header>
 
+<!-- 首頁視圖 -->
 <div id="home-view">
     <section class="hero">
-        <h1>誠實生產 共同購買</h1>
-        <p>提供最在地、最安心的農特產品與服務。三地門原鄉咖啡、關西仙草、清流高山青椒，產地直供，守護小農。</p>
+        <h1 class="reveal">誠實生產 共同購買</h1>
+        <p class="reveal">連結在地小農與互助社員，提供最安心、最透明的農特產品選擇。我們堅持「我為人人，人人為我」，打造永續互助的購買平台。</p>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-item reveal">
+            <h3>300+</h3>
+            <p>契作合作小農</p>
+        </div>
+        <div class="stat-item reveal">
+            <h3>20萬+</h3>
+            <p>服務社員人數</p>
+        </div>
+        <div class="stat-item reveal">
+            <h3>100%</h3>
+            <p>安全檢驗合格</p>
+        </div>
+        <div class="stat-item reveal">
+            <h3>35年</h3>
+            <p>誠信經營歷史</p>
+        </div>
+    </div>
+
+    <section class="why-section reveal">
+        <h2 class="section-title">為什麼選擇我們？</h2>
+        <p class="section-subtitle">不僅是買賣，更是一場溫暖的社會實踐</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <span class="why-icon">🌿</span>
+                <h4>產地嚴選直送</h4>
+                <p>我們親自走入部落與農田，確保每一份產品都來自健康土地。跳過中間盤商，讓農民獲得更有尊嚴的報酬。</p>
+            </div>
+            <div class="why-card">
+                <span class="why-icon">🤝</span>
+                <h4>社員共同經營</h4>
+                <p>透過儲蓄互助社的網絡，我們將資源整合。這不只是購物平台，更是屬於全體社員的資源互助平台。</p>
+            </div>
+            <div class="why-card">
+                <span class="why-icon">🛡️</span>
+                <h4>最高標準控管</h4>
+                <p>針對農藥殘留、添加物進行嚴格把關。我們只分享自己也敢給孩子吃的食物，守護您與家人的健康。</p>
+            </div>
+        </div>
     </section>
 
     <div class="container" id="categories">
-        <h2 class="section-title">瀏覽分類</h2>
-        <div class="categories-grid">
+        <h2 class="section-title reveal">瀏覽產品分類</h2>
+        <div class="categories-grid reveal">
             <div class="category-card" data-category="agriculture">農特產品</div>
             <div class="category-card" data-category="drinks">茶葉飲品</div>
             <div class="category-card" data-category="veggies">新鮮蔬果</div>
@@ -272,41 +453,49 @@
             <div class="category-card" data-category="gifts">禮盒禮品</div>
         </div>
 
-        <h2 class="section-title" id="featured">本月熱門推薦</h2>
-        <div class="products-grid" id="featured-products">
-            <!-- JS 動態生成 -->
+        <h2 class="section-title reveal" id="featured">熱門推薦商品</h2>
+        <div class="products-grid reveal" id="featured-products">
+            <!-- JS 動態渲染 -->
         </div>
     </div>
 </div>
 
+<!-- 分類詳情視圖 -->
 <div id="category-detail-view" class="container" style="display: none;">
     <button class="back-btn" onclick="showHome()">← 返回首頁</button>
-    <div class="category-header" style="margin-bottom: 3rem;">
+    <div class="category-header" style="margin-bottom: 3.5rem;">
         <h2 id="cat-title" class="section-title" style="text-align: left; margin-bottom: 0.5rem;"></h2>
-        <p id="cat-desc" style="color: #666; font-size: 1.1rem; max-width: 900px;"></p>
+        <p id="cat-desc" style="color: var(--text-muted); font-size: 1.1rem; max-width: 900px;"></p>
     </div>
     <div class="products-grid" id="category-products">
-        <!-- JS 動態生成 -->
+        <!-- JS 動態渲染 -->
     </div>
 </div>
 
 <footer id="contact">
-    <div class="footer-content">
-        <div class="footer-info">
-            <h3>中華民國儲蓄互助協會</h3>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>關於 CU Let</h4>
+            <p>中華民國儲蓄互助協會共同購買平台，致力於推動綠色消費與在地經濟，讓消費成為改變世界的力量。</p>
+        </div>
+        <div class="footer-col">
+            <h4>聯絡我們</h4>
             <p>地址：404 台中市北區北平路一段33號</p>
             <p>電話：04-22917272</p>
             <p>傳真：04-22969443</p>
         </div>
-        <div class="footer-info">
-            <h3>關於 CU Let</h3>
-            <p>我們致力於連結在地生產者與消費者，透過儲蓄互助社的網絡，推動永續農業與在地經濟發展。</p>
+        <div class="footer-col">
+            <h4>服務時間</h4>
+            <p>週一至週五：08:30 - 17:30</p>
+            <p>例假日及國定假日休息</p>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; 2026 中華民國儲蓄互助協會. All rights reserved. 最佳瀏覽體驗：Chrome / Edge / Safari (RWD 響應式設計)</p>
+        <p>&copy; 2026 中華民國儲蓄互助協會. All rights reserved. 響應式現代化網頁設計</p>
     </div>
 </footer>
+
+<div class="cta-floating" title="客服諮詢" onclick="alert('聯絡資訊：\n電話：04-22917272\nLINE ID：@culroc')">💬</div>
 
 <script>
     const productData = {
@@ -314,141 +503,142 @@
             title: "農特產品",
             desc: "嚴選在地契作小農，提供最純粹、安心的初級農產加工品。我們堅持「誠實生產」，讓每一口都能嚐到土地的芬芳。",
             items: [
-                { name: "黑金剛花生", price: "120", tag: "雲林虎尾", desc: "殼薄仁實，富含花青素，酥脆爽口不燥熱。", img: "https://images.unsplash.com/photo-1534120247760-c44c3e4a62f1?w=400" },
-                { name: "原生種百花蜜", price: "650", tag: "南投原鄉", desc: "一年僅採收一次的珍貴蜂蜜，口感層次分明。", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400" },
-                { name: "有機糙米 (2kg)", price: "180", tag: "花蓮玉里", desc: "純淨水源灌溉，米粒飽滿Ｑ彈，營養滿分。", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" },
-                { name: "天然椰油洗潔精", price: "89", tag: "妙管家", desc: "環保配方，好沖洗不殘留，呵護全家健康。", img: "https://images.unsplash.com/photo-1584622781564-1d9876a13d00?w=400" },
-                { name: "清流部落川中米", price: "250", tag: "互助社契作", desc: "賽德克族歷史原鄉，得天獨厚環境孕育出的極品好米。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=400" }
+                { name: "黑金剛花生", price: "120", tag: "雲林虎尾", desc: "殼薄仁實，富含花青素，酥脆爽口不燥熱。", img: "https://images.unsplash.com/photo-1534120247760-c44c3e4a62f1?w=600" },
+                { name: "原生種百花蜜", price: "650", tag: "南投原鄉", desc: "一年僅採收一次的珍貴蜂蜜，口感層次分明。", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600" },
+                { name: "有機糙米 (2kg)", price: "180", tag: "花蓮玉里", desc: "純淨水源灌溉，米粒飽滿Ｑ彈，營養滿分。", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600" },
+                { name: "天然椰油洗潔精", price: "89", tag: "妙管家", desc: "環保配方，好沖洗不殘留，呵護全家健康。", img: "https://images.unsplash.com/photo-1584622781564-1d9876a13d00?w=600" },
+                { name: "清流部落川中米", price: "250", tag: "互助社契作", desc: "賽德克族歷史原鄉，得天獨厚環境孕育出的極品好米。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=600" }
             ]
         },
         drinks: {
             title: "茶葉飲品",
             desc: "從高山烏龍到原鄉咖啡，每一滴茶湯與咖啡液都代表著台灣職人的專業與堅持。",
             items: [
-                { name: "三地門酋長咖啡", price: "500", tag: "三地門原鄉", desc: "手工採摘，中度烘焙，帶有果香味與獨特回甘感。", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400" },
-                { name: "關西仙草茶 (箱)", price: "480", tag: "關西特產", desc: "傳統柴燒熬煮，無防腐劑，夏日消暑聖品。", img: "https://images.unsplash.com/photo-1501199532180-59a67d02029a?w=400" },
-                { name: "日月潭紅玉紅茶", price: "600", tag: "魚池鄉", desc: "台茶18號，具天然肉桂香與淡雅薄荷味。", img: "https://images.unsplash.com/photo-1594631252845-29fc4586c3d7?w=400" },
-                { name: "阿里山手採烏龍", price: "1200", tag: "高山茶", desc: "茶湯金黃透亮，喉韻悠長，令人回味無窮。", img: "https://images.unsplash.com/photo-1597481499750-3e6b2163f5d2?w=400" },
-                { name: "有機杭菊茶包", price: "350", tag: "苗栗銅鑼", desc: "純手採乾燥，舒緩身心，自然甘甜。", img: "https://images.unsplash.com/photo-1563911191283-d48555a1f680?w=400" }
+                { name: "三地門酋長咖啡", price: "500", tag: "三地門原鄉", desc: "手工採摘，中度烘焙，帶有果香味與獨特回甘感。", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600" },
+                { name: "關西仙草茶 (箱)", price: "480", tag: "關西特產", desc: "傳統柴燒熬煮，無防腐劑，夏日消暑聖品。", img: "https://images.unsplash.com/photo-1501199532180-59a67d02029a?w=600" },
+                { name: "日月潭紅玉紅茶", price: "600", tag: "魚池鄉", desc: "台茶18號，具天然肉桂香與淡雅薄荷味。", img: "https://images.unsplash.com/photo-1594631252845-29fc4586c3d7?w=600" },
+                { name: "阿里山手採烏龍", price: "1200", tag: "高山茶", desc: "茶湯金黃透亮，喉韻悠長，令人回味無窮。", img: "https://images.unsplash.com/photo-1597481499750-3e6b2163f5d2?w=600" },
+                { name: "有機杭菊茶包", price: "350", tag: "苗栗銅鑼", desc: "純手採乾燥，舒緩身心，自然甘甜。", img: "https://images.unsplash.com/photo-1563911191283-d48555a1f680?w=600" }
             ]
         },
         veggies: {
             title: "新鮮蔬果",
             desc: "農場直接到餐桌，省去中間商剥削，讓利給生產者，讓品質與實惠兼得。",
             items: [
-                { name: "高山初秋高麗菜", price: "35", tag: "仁愛鄉", desc: "生長於海拔1500米，質地爽脆，清甜無比。", img: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=400" },
-                { name: "埔里頂級百香果", price: "200", tag: "產地直送", desc: "酸甜黃金比例，維生素C豐富，口感迷人。", img: "https://images.unsplash.com/photo-1582284540020-8acaf01f344a?w=400" },
-                { name: "愛文芒果 (特選)", price: "450", tag: "枋山直送", desc: "在欉紅，果肉細緻，甜度爆表。", img: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=400" },
-                { name: "溫室彩色甜椒", price: "120", tag: "安全用藥", desc: "肉厚脆甜，色彩斑斕，增添餐桌色彩。", img: "https://images.unsplash.com/photo-1589670307596-a176755a7582?w=400" },
-                { name: "有機火龍果 (紅)", price: "280", tag: "健康首選", desc: "富含甜菜紅素，幫助消化，口感滑順。", img: "https://images.unsplash.com/photo-1527325679961-248097ff1709?w=400" }
+                { name: "高山初秋高麗菜", price: "35", tag: "仁愛鄉", desc: "生長於海拔1500米，質地爽脆，清甜無比。", img: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=600" },
+                { name: "埔里頂級百香果", price: "200", tag: "產地直送", desc: "酸甜黃金比例，維生素C豐富，口感迷人。", img: "https://images.unsplash.com/photo-1582284540020-8acaf01f344a?w=600" },
+                { name: "愛文芒果 (特選)", price: "450", tag: "枋山直送", desc: "在欉紅，果肉細緻，甜度爆表。", img: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=600" },
+                { name: "溫室彩色甜椒", price: "120", tag: "安全用藥", desc: "肉厚脆甜，色彩斑斕，增添餐桌色彩。", img: "https://images.unsplash.com/photo-1589670307596-a176755a7582?w=600" },
+                { name: "有機火龍果 (紅)", price: "280", tag: "健康首選", desc: "富含甜菜紅素，幫助消化，口感滑順。", img: "https://images.unsplash.com/photo-1527325679961-248097ff1709?w=600" }
             ]
         },
         shaoxing: {
             title: "紹興特產",
             desc: "以南投埔里鎮的名產「紹興酒」為基底，開發出多元的在地美食，酒香醇厚不刺激。",
             items: [
-                { name: "古法紹興酒蛋", price: "45", tag: "埔里特產", desc: "酒香滲透入味，蛋白Q彈，蛋黃濕潤綿密。", img: "https://images.unsplash.com/photo-1582722653844-d00b05af4a58?w=400" },
-                { name: "精選紹興香腸", price: "250", tag: "人氣美食", desc: "特選後腿肉，酒香四溢，是聚餐必備佳餚。", img: "https://images.unsplash.com/photo-1532636875304-0c89119d9b4d?w=400" },
-                { name: "陳年紹興酒梅", price: "180", tag: "風味絕佳", desc: "去膩解酒的最佳良伴，越陳越香。", img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400" },
-                { name: "紹興紅麴米糕", price: "120", tag: "養生點心", desc: "結合紅麴與酒香，口感扎實，微甜不膩。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=400" },
-                { name: "紹興酒心巧克力", price: "300", tag: "創意新品", desc: "埔里特有產品，苦甜巧克力交織酒香。", img: "https://images.unsplash.com/photo-1548907040-4baa42d10919?w=400" }
+                { name: "古法紹興酒蛋", price: "45", tag: "埔里特產", desc: "酒香滲透入味，蛋白Q彈，蛋黃濕潤綿密。", img: "https://images.unsplash.com/photo-1582722653844-d00b05af4a58?w=600" },
+                { name: "精選紹興香腸", price: "250", tag: "人氣美食", desc: "特選後腿肉，酒香四溢，是聚餐必備佳餚。", img: "https://images.unsplash.com/photo-1532636875304-0c89119d9b4d?w=600" },
+                { name: "陳年紹興酒梅", price: "180", tag: "風味絕佳", desc: "去膩解酒的最佳良伴，越陳越香。", img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=600" },
+                { name: "紹興紅麴米糕", price: "120", tag: "養生點心", desc: "結合紅麴與酒香，口感扎實，微甜不膩。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=600" },
+                { name: "紹興酒心巧克力", price: "300", tag: "創意新品", desc: "埔里特有產品，苦甜巧克力交織酒香。", img: "https://images.unsplash.com/photo-1548907040-4baa42d10919?w=600" }
             ]
         },
         plum: {
             title: "梅子特產",
             desc: "取自南投信義鄉與水里鄉的優質青梅，採用古法與現代設備並行，開發出生津止渴的健康食品。",
             items: [
-                { name: "古早味脆梅", price: "150", tag: "信義鄉", desc: "選用六、七分熟青梅，口感清脆，酸甜開胃。", img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400" },
-                { name: "紫蘇梅 (大瓶)", price: "220", tag: "生津止渴", desc: "紫蘇葉香氣融入梅子，幫助消化。", img: "https://images.unsplash.com/photo-1620050854498-84f9335f6087?w=400" },
-                { name: "10倍濃縮梅精", price: "1200", tag: "養生聖品", desc: "調整體質、促進代謝，是健康守護神。", img: "https://images.unsplash.com/photo-1584208124888-3a2059c799a2?w=400" },
-                { name: "陳年梅子醋", price: "450", tag: "發酵飲品", desc: "五年以上自然發酵，溫潤不刺鼻。", img: "https://images.unsplash.com/photo-1591117207239-7ad5f90352fd?w=400" },
-                { name: "手工話梅", price: "100", tag: "旅行必備", desc: "無添加漂白劑，口含一粒，生津又潤喉。", img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400" }
+                { name: "古早味脆梅", price: "150", tag: "信義鄉", desc: "選用六、七分熟青梅，口感清脆，酸甜開胃。", img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=600" },
+                { name: "紫蘇梅 (大瓶)", price: "220", tag: "生津止渴", desc: "紫蘇葉香氣融入梅子，幫助消化。", img: "https://images.unsplash.com/photo-1620050854498-84f9335f6087?w=600" },
+                { name: "10倍濃縮梅精", price: "1200", tag: "養生聖品", desc: "調整體質、促進代謝，是健康守護神。", img: "https://images.unsplash.com/photo-1584208124888-3a2059c799a2?w=600" },
+                { name: "陳年梅子醋", price: "450", tag: "發酵飲品", desc: "五年以上自然發酵，溫潤不刺鼻。", img: "https://images.unsplash.com/photo-1591117207239-7ad5f90352fd?w=600" },
+                { name: "手工話梅", price: "100", tag: "旅行必備", desc: "無添加漂白劑，口含一粒，生津又潤喉。", img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=600" }
             ]
         },
         grapes: {
             title: "葡萄專區",
             desc: "台灣巨峰葡萄王國，產地涵蓋彰化大村、溪湖及南投信義。每一串都像黑紫色寶石般誘人。",
             items: [
-                { name: "頂級巨峰葡萄", price: "250", tag: "大村特產", desc: "果粒碩大，果粉均勻，肉質Q彈多汁。", img: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=400" },
-                { name: "溫室無籽葡萄", price: "400", tag: "精緻農業", desc: "免吐籽，皮薄可食，是小朋友的最愛。", img: "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=400" },
-                { name: "100% 葡萄原汁", price: "150", tag: "無添加", desc: "非濃縮還原，完整保留原果營養成分。", img: "https://images.unsplash.com/photo-1568461875156-f6336368d197?w=400" },
-                { name: "巨峰葡萄乾", price: "180", tag: "天然烘乾", desc: "低溫乾燥，不添加人工色素，健康零食。", img: "https://images.unsplash.com/photo-1599590984155-159c407c087e?w=400" },
-                { name: "葡萄莊園果醬", price: "250", tag: "純手工", desc: "整顆果肉入醬，早餐抹吐司的美味首選。", img: "https://images.unsplash.com/photo-1584261545084-38605555e1c0?w=400" }
+                { name: "頂級巨峰葡萄", price: "250", tag: "大村特產", desc: "果粒碩大，果粉均勻，肉質Q彈多汁。", img: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600" },
+                { name: "溫室無籽葡萄", price: "400", tag: "精緻農業", desc: "免吐籽，皮薄可食，是小朋友的最愛。", img: "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=600" },
+                { name: "100% 葡萄原汁", price: "150", tag: "無添加", desc: "非濃縮還原，完整保留原果營養成分。", img: "https://images.unsplash.com/photo-1568461875156-f6336368d197?w=600" },
+                { name: "巨峰葡萄乾", price: "180", tag: "天然烘乾", desc: "低溫乾燥，不添加人工色素，健康零食。", img: "https://images.unsplash.com/photo-1599590984155-159c407c087e?w=600" },
+                { name: "葡萄莊園果醬", price: "250", tag: "純手工", desc: "整顆果肉入醬，早餐抹吐司的美味首選。", img: "https://images.unsplash.com/photo-1584261545084-38605555e1c0?w=600" }
             ]
         },
         health: {
             title: "健康養生",
             desc: "以預防醫學為基礎，與專業生技公司合作開發，提供社員最優質的營養補充方案。",
             items: [
-                { name: "樟芝益生技膠囊", price: "1500", tag: "專利技術", desc: "提升保護力，應酬疲勞後的最佳守護者。", img: "https://images.unsplash.com/photo-1584017945511-736f1c4df821?w=400" },
-                { name: "大麥苗青汁粉", price: "600", tag: "高纖營養", desc: "補充現代人缺乏的膳食纖維與葉綠素。", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" },
-                { name: "黑芝麻低溫抹醬", price: "280", tag: "全素可用", desc: "細緻研磨，保留芝麻完整鈣質與香氣。", img: "https://images.unsplash.com/photo-1590779033100-9f60702a0559?w=400" },
-                { name: "紅麴循環膠囊", price: "800", tag: "科學實證", desc: "調節生理機能，維持代謝通暢無負擔。", img: "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=400" },
-                { name: "銀髮族綜合營養", price: "1200", tag: "專用配方", desc: "針對長輩需求設計，好吸收、全方位守護。", img: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=400" }
+                { name: "樟芝益生技膠囊", price: "1500", tag: "專利技術", desc: "提升保護力，應酬疲勞後的最佳守護者。", img: "https://images.unsplash.com/photo-1584017945511-736f1c4df821?w=600" },
+                { name: "大麥苗青汁粉", price: "600", tag: "高纖營養", desc: "補充現代人缺乏的膳食纖維與葉綠素。", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600" },
+                { name: "黑芝麻低溫抹醬", price: "280", tag: "全素可用", desc: "細緻研磨，保留芝麻完整鈣質與香氣。", img: "https://images.unsplash.com/photo-1590779033100-9f60702a0559?w=600" },
+                { name: "紅麴循環膠囊", price: "800", tag: "科學實證", desc: "調節生理機能，維持代謝通暢無負擔。", img: "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=600" },
+                { name: "銀髮族綜合營養", price: "1200", tag: "專用配方", desc: "針對長輩需求設計，好吸收、全方位守護。", img: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=600" }
             ]
         },
         food: {
             title: "美食專區",
             desc: "蒐羅全台互助社所在地的著名美食，冷凍宅配到家，讓您不出門也能吃遍全台灣。",
             items: [
-                { name: "眷村風味手工水餃", price: "220", tag: "人氣王", desc: "皮薄餡大，內含契作鮮甜高麗菜與豬肉。", img: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=400" },
-                { name: "古早味香菇油飯", price: "150", tag: "節慶熱賣", desc: "糯米Q彈，埔里香菇與東港蝦米香氣撲鼻。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=400" },
-                { name: "萬巒名店豬腳", price: "550", tag: "限量供應", desc: "皮Q而不膩，經典特調蒜蓉醬是靈魂所在。", img: "https://images.unsplash.com/photo-1596797038530-2c39ea81b489?w=400" },
-                { name: "澎湖手工干貝醬", price: "350", tag: "海味直送", desc: "真材實料的海味，拌麵、拌菜的最佳夥伴。", img: "https://images.unsplash.com/photo-1584261545084-38605555e1c0?w=400" },
-                { name: "台南府城肉燥罐", price: "120", tag: "經典傳承", desc: "慢火熬製，淋在飯上就是人間美味。", img: "https://images.unsplash.com/photo-1547928576-a4a33237ce35?w=400" }
+                { name: "眷村風味手工水餃", price: "220", tag: "人氣王", desc: "皮薄餡大，內含契作鮮甜高麗菜與豬肉。", img: "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=600" },
+                { name: "古早味香菇油飯", price: "150", tag: "節慶熱賣", desc: "糯米Q彈，埔里香菇與東港蝦米香氣撲鼻。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=600" },
+                { name: "萬巒名店豬腳", price: "550", tag: "限量供應", desc: "皮Q而不膩，經典特調蒜蓉醬是靈魂所在。", img: "https://images.unsplash.com/photo-1596797038530-2c39ea81b489?w=600" },
+                { name: "澎湖手工干貝醬", price: "350", tag: "海味直送", desc: "真材實料的海味，拌麵、拌菜的最佳夥伴。", img: "https://images.unsplash.com/photo-1584261545084-38605555e1c0?w=600" },
+                { name: "台南府城肉燥罐", price: "120", tag: "經典傳承", desc: "慢火熬製，淋在飯上就是人間美味。", img: "https://images.unsplash.com/photo-1547928576-a4a33237ce35?w=600" }
             ]
         },
         crafts: {
             title: "手工藝品",
             desc: "支持原鄉部落藝術家，將傳統圖騰與現代生活結合，每一件都蘊藏深厚的文化底蘊。",
             items: [
-                { name: "泰雅手工織帶鑰匙圈", price: "350", tag: "部落工藝", desc: "傳統織機織製，圖騰代表勇敢與責任。", img: "https://images.unsplash.com/photo-1615486511487-12f375ee1188?w=400" },
-                { name: "三地門琉璃珠飾品", price: "450", tag: "排灣文化", desc: "每顆色彩繽紛的珠子都有專屬的祝福傳說。", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400" },
-                { name: "手工編織藤籃", price: "800", tag: "自然美學", desc: "老工藝師手作，結構堅固，實用且美觀。", img: "https://images.unsplash.com/photo-1517423011576-00ee59bc315e?w=400" },
-                { name: "柴燒窯陶藝杯", price: "250", tag: "落灰之美", desc: "天然落灰形成獨特釉色，手感溫潤紮實。", img: "https://images.unsplash.com/photo-1577959730314-e0423986ebad?w=400" },
-                { name: "漂流木創意座燈", price: "1200", tag: "環保藝術", desc: "大自然的贈禮，結合愛迪生燈泡，溫馨典雅。", img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=400" }
+                { name: "泰雅手工織帶鑰匙圈", price: "350", tag: "部落工藝", desc: "傳統織機織製，圖騰代表勇敢與責任。", img: "https://images.unsplash.com/photo-1615486511487-12f375ee1188?w=600" },
+                { name: "三地門琉璃珠飾品", price: "450", tag: "排灣文化", desc: "每顆色彩繽紛的珠子都有專屬的祝福傳說。", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600" },
+                { name: "手工編織藤籃", price: "800", tag: "自然美學", desc: "老工藝師手作，結構堅固，實用且美觀。", img: "https://images.unsplash.com/photo-1517423011576-00ee59bc315e?w=600" },
+                { name: "柴燒窯陶藝杯", price: "250", tag: "落灰之美", desc: "天然落灰形成獨特釉色，手感溫潤紮實。", img: "https://images.unsplash.com/photo-1577959730314-e0423986ebad?w=600" },
+                { name: "漂流木創意座燈", price: "1200", tag: "環保藝術", desc: "大自然的贈禮，結合愛迪生燈泡，溫馨典雅。", img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600" }
             ]
         },
         travel: {
             title: "民宿資訊",
             desc: "儲蓄互助社致力於推廣原鄉部落旅遊，提供優質民宿選擇，帶您遠離塵囂。",
             items: [
-                { name: "統一渡假村馬武督專案", price: "歡迎洽詢", tag: "森林小木屋", desc: "位於關西馬武督，大自然芬多精的最佳療癒。", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400" },
-                { name: "谷關四季溫泉飯店券", price: "2500", tag: "暖心湯旅", desc: "含早餐與大眾池券，社員專屬超值特惠。", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400" },
-                { name: "阿里山部落特選民宿", price: "2000", tag: "高山雲海", desc: "清晨在鳥鳴聲中醒來，體驗最純粹的部落生活。", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400" },
-                { name: "墾丁海景度假會館", price: "3200", tag: "南國夏日", desc: "海景第一排，享受藍天綠地與海邊日落。", img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400" },
-                { name: "清境歐風典雅民宿", price: "2800", tag: "高山平原", desc: "彷彿置身歐洲莊園，提供頂級舒壓空間。", img: "https://images.unsplash.com/photo-1551882547-ff43c63e1c04?w=400" }
+                { name: "統一渡假村馬武督專案", price: "歡迎洽詢", tag: "森林小木屋", desc: "位於關西馬武督，大自然芬多精的最佳療癒。", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600" },
+                { name: "谷關四季溫泉飯店券", price: "2500", tag: "暖心湯旅", desc: "含早餐與大眾池券，社員專屬超值特惠。", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" },
+                { name: "阿里山部落特選民宿", price: "2000", tag: "高山雲海", desc: "清晨在鳥鳴聲中醒來，體驗最純粹的部落生活。", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600" },
+                { name: "墾丁海景度假會館", price: "3200", tag: "南國夏日", desc: "海景第一排，享受藍天綠地與海邊日落。", img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600" },
+                { name: "清境歐風典雅民宿", price: "2800", tag: "高山平原", desc: "彷彿置身歐洲莊園，提供頂級舒壓空間。", img: "https://images.unsplash.com/photo-1551882547-ff43c63e1c04?w=600" }
             ]
         },
         service: {
             title: "儲蓄互助服務",
             desc: "互助社的核心精神：我為人人，人人為我。提供平民化的理財與貸款支持。",
             items: [
-                { name: "定期儲蓄入股計劃", price: "每月 500 起", tag: "累積財富", desc: "透過零存整付，逐步建立自己的小型提款機。", img: "https://images.unsplash.com/photo-1579621970795-87f9ac756a72?w=400" },
-                { name: "小農生產周轉貸款", price: "超低利率", tag: "創業支持", desc: "專門為發展在地經濟的小農提供的資金後盾。", img: "https://images.unsplash.com/photo-1554224155-1696413565d3?w=400" },
-                { name: "互助金保障制度", price: "全方位保障", tag: "風控管理", desc: "涵蓋生命、醫療等多重保障，落實互助精神。", img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400" },
-                { name: "社員子女獎助學金", price: "紮根教育", tag: "教育培育", desc: "每年定期頒發，鼓勵學業優異且熱心社務的社員子女。", img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400" },
-                { name: "銀髮安養理財專案", price: "安心養老", tag: "樂齡規劃", desc: "針對邁入高齡的社員設計，確保晚年經濟自主與安全。", img: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=400" }
+                { name: "定期儲蓄入股計劃", price: "每月 500 起", tag: "累積財富", desc: "透過零存整付，逐步建立自己的小型提款機。", img: "https://images.unsplash.com/photo-1579621970795-87f9ac756a72?w=600" },
+                { name: "小農生產周轉貸款", price: "超低利率", tag: "創業支持", desc: "專門為發展在地經濟的小農提供的資金後盾。", img: "https://images.unsplash.com/photo-1554224155-1696413565d3?w=600" },
+                { name: "互助金保障制度", price: "全方位保障", tag: "風控管理", desc: "涵蓋生命、醫療等多重保障，落實互助精神。", img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600" },
+                { name: "社員子女獎助學金", price: "紮根教育", tag: "教育培育", desc: "每年定期頒發，鼓勵學業優異且熱心社務的社員子女。", img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600" },
+                { name: "銀髮安養理財專案", price: "安心養老", tag: "樂齡規劃", desc: "針對邁入高齡的社員設計，確保晚年經濟自主與安全。", img: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=600" }
             ]
         },
         gifts: {
             title: "禮盒禮品",
             desc: "傳遞情誼的最佳選擇。每一份禮盒都結合了在地美味與環保包裝。",
             items: [
-                { name: "互助社精選伴手禮盒", price: "800", tag: "人氣首選", desc: "含高品質烏龍茶與手工酥餅，體面又實惠。", img: "https://images.unsplash.com/photo-1549462111-99911d13f51b?w=400" },
-                { name: "富貴平安米禮盒", price: "500", tag: "喜慶送禮", desc: "裝有契作頂級米與紅豆，寓意五穀豐登、吉祥如意。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=400" },
-                { name: "頂級茶罐禮盒組", price: "1500", tag: "商務往來", desc: "精裝馬口鐵罐，內容物為比賽級春茶。", img: "https://images.unsplash.com/photo-1594631252845-29fc4586c3d7?w=400" },
-                { name: "養生黑糯米酒禮盒", price: "680", tag: "長輩最愛", desc: "純糧釀造，補氣養身，秋冬進補、佳節賀禮首選。", img: "https://images.unsplash.com/photo-1569396116180-210c182bedb8?w=400" },
-                { name: "低溫天然果乾禮盒", price: "450", tag: "輕巧健康", desc: "包含芒果、鳳梨與芭樂果乾，全天然無添加。", img: "https://images.unsplash.com/photo-1599590984155-159c407c087e?w=400" }
+                { name: "互助社精選伴手禮盒", price: "800", tag: "人氣首選", desc: "含高品質烏龍茶與手工酥餅，體面又實惠。", img: "https://images.unsplash.com/photo-1549462111-99911d13f51b?w=600" },
+                { name: "富貴平安米禮盒", price: "500", tag: "喜慶送禮", desc: "裝有契作頂級米與紅豆，寓意五穀豐登、吉祥如意。", img: "https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?w=600" },
+                { name: "頂級茶罐禮盒組", price: "1500", tag: "商務往來", desc: "精裝馬口鐵罐，內容物為比賽級春茶。", img: "https://images.unsplash.com/photo-1594631252845-29fc4586c3d7?w=600" },
+                { name: "養生黑糯米酒禮盒", price: "680", tag: "長輩最愛", desc: "純糧釀造，補氣養身，秋冬進補、佳節賀禮首選。", img: "https://images.unsplash.com/photo-1569396116180-210c182bedb8?w=600" },
+                { name: "低溫天然果乾禮盒", price: "450", tag: "輕巧健康", desc: "包含芒果、鳳梨與芭樂果乾，全天然無添加。", img: "https://images.unsplash.com/photo-1599590984155-159c407c087e?w=600" }
             ]
         }
     };
 
+    // 渲染函數
     function createProductHTML(product) {
         return `
             <div class="product-card">
                 <div class="product-image">
-                    <img src="${product.img}" alt="${product.name}" style="width:100%; height:100%; object-fit:cover;">
+                    <img src="${product.img}" alt="${product.name}">
                 </div>
                 <div class="product-info">
                     <span class="product-tag">${product.tag}</span>
@@ -460,50 +650,57 @@
         `;
     }
 
+    // 導覽控制
     function showHome() {
         document.getElementById('home-view').style.display = 'block';
         document.getElementById('category-detail-view').style.display = 'none';
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(reveal, 100);
     }
 
     function showCategory(catId) {
         const data = productData[catId];
         if (!data) return;
-
         document.getElementById('home-view').style.display = 'none';
         document.getElementById('category-detail-view').style.display = 'block';
-
         document.getElementById('cat-title').innerText = data.title;
         document.getElementById('cat-desc').innerText = data.desc;
-
         const container = document.getElementById('category-products');
         container.innerHTML = data.items.map(createProductHTML).join('');
-
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 初始化首頁熱門商品 (隨機選6個)
-    function initFeatured() {
-        const allProducts = Object.values(productData).flatMap(c => c.items);
-        const shuffled = allProducts.sort(() => 0.5 - Math.random());
-        const container = document.getElementById('featured-products');
-        container.innerHTML = shuffled.slice(0, 6).map(createProductHTML).join('');
+    // 滾動偵測動畫
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
+        }
     }
 
-    // 綁定點擊事件
-    document.querySelectorAll('.category-card').forEach(card => {
-        card.addEventListener('click', () => {
-            showCategory(card.dataset.category);
-        });
-    });
-
     // 初始化
-    initFeatured();
+    window.addEventListener("scroll", reveal);
+    
+    function init() {
+        // 熱門商品隨機
+        const allProducts = Object.values(productData).flatMap(c => c.items);
+        const shuffled = allProducts.sort(() => 0.5 - Math.random());
+        document.getElementById('featured-products').innerHTML = shuffled.slice(0, 6).map(createProductHTML).join('');
+        
+        // 分類點擊
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', () => showCategory(card.dataset.category));
+        });
+        
+        reveal();
+    }
 
-    // 行動版按鈕
-    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
-        alert('行動版導覽列展開（原型展示中）');
-    });
+    window.onload = init;
 </script>
 
 </body>
