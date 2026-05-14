@@ -113,10 +113,16 @@
             background-color: var(--secondary-color);
         }
 
+        .category-card.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
+            min-height: 400px;
         }
 
         .product-card {
@@ -124,6 +130,11 @@
             border-radius: 12px;
             overflow: hidden;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card.hidden {
+            display: none;
         }
 
         .product-image {
@@ -346,6 +357,32 @@
                     behavior: 'smooth'
                 });
             }
+        });
+    });
+
+    // 行動版選單提醒
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+        alert('行動版導覽列展開（原型展示中）');
+    });
+</script>
+
+</body>
+</html>
+tive'));
+            card.classList.add('active');
+
+            // 執行篩選
+            productCards.forEach(product => {
+                const productCategories = product.getAttribute('data-category').split(' ');
+                if (category === 'all' || productCategories.includes(category)) {
+                    product.classList.remove('hidden');
+                } else {
+                    product.classList.add('hidden');
+                }
+            });
+
+            // 捲動到商品區
+            featuredSection.scrollIntoView({ behavior: 'smooth' });
         });
     });
 
