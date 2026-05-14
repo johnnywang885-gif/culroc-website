@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CU Let - 中華民國儲蓄互助協會共同購買平台</title>
+    <style>
+        :root {
+            --primary-color: #2c7a7b;
+            --secondary-color: #edf2f7;
+            --accent-color: #f6ad55;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        header {
+            background-color: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--secondary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-tag {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #2d3748;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CU Let 儲蓄互助社</div>
+    <nav>
+        <a href="#">首頁</a>
+        <a href="#categories">產品分類</a>
+        <a href="#featured">熱門商品</a>
+        <a href="#contact">聯絡我們</a>
+    </nav>
+    <div class="mobile-menu-btn">☰</div>
+</header>
+
+<section class="hero">
+    <h1>誠實生產 共同購買</h1>
+    <p>提供最在地、最安心的農特產品與服務。三地門原鄉咖啡、關西仙草、清流高山青椒，產地直供，守護小農。</p>
+</section>
+
+<div class="container" id="categories">
+    <h2 class="section-title">瀏覽分類</h2>
+    <div class="categories-grid">
+        <div class="category-card">農特產品</div>
+        <div class="category-card">茶葉飲品</div>
+        <div class="category-card">新鮮蔬果</div>
+        <div class="category-card">紹興特產</div>
+        <div class="category-card">梅子特產</div>
+        <div class="category-card">葡萄專區</div>
+        <div class="category-card">健康養生</div>
+        <div class="category-card">美食專區</div>
+        <div class="category-card">手工藝品</div>
+        <div class="category-card">民宿資訊</div>
+        <div class="category-card">儲蓄互助服務</div>
+        <div class="category-card">禮盒禮品</div>
+    </div>
+
+    <h2 class="section-title" id="featured">重點推薦商品</h2>
+    <div class="products-grid">
+        <!-- 咖啡 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" alt="三地門酋長咖啡" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="product-info">
+                <span class="product-tag">三地門原鄉</span>
+                <h3 class="product-name">三地門酋長咖啡 (豆/半磅)</h3>
+                <p class="product-price">NT$ 500</p>
+            </div>
+        </div>
+
+        <!-- 仙草 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80" alt="關西仙草茶" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="product-info">
+                <span class="product-tag">關西特產</span>
+                <h3 class="product-name">關西仙草茶 (箱)</h3>
+                <p class="product-price">NT$ 480</p>
+            </div>
+        </div>
+
+        <!-- 花生 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1599590984817-0dc198075376?auto=format&fit=crop&w=400&q=80" alt="黑金剛花生" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="product-info">
+                <span class="product-tag">雲林虎尾</span>
+                <h3 class="product-name">黑金剛花生</h3>
+                <p class="product-price">NT$ 120</p>
+            </div>
+        </div>
+
+        <!-- 民宿/旅遊 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80" alt="統一渡假村馬武督專案" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="product-info">
+                <span class="product-tag">會員專案</span>
+                <h3 class="product-name">統一渡假村馬武督專案</h3>
+                <p class="product-price">歡迎洽詢</p>
+            </div>
+        </div>
+
+        <!-- 居家 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1584622781564-1d9876a13d00?auto=format&fit=crop&w=400&q=80" alt="天然洗潔精" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="product-info">
+                <span class="product-tag">妙管家</span>
+                <h3 class="product-name">天然洗潔精 / 廚房清潔劑</h3>
+                <p class="product-price">NT$ 89 起</p>
+            </div>
+        </div>
+
+        <!-- 蔬果 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=400&q=80" alt="高山高麗菜" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="product-info">
+                <span class="product-tag">仁愛鄉</span>
+                <h3 class="product-name">高山初秋高麗菜 (顆)</h3>
+                <p class="product-price">NT$ 35</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer id="contact">
+    <div class="footer-content">
+        <div class="footer-info">
+            <h3>中華民國儲蓄互助協會</h3>
+            <p>地址：404 台中市北區北平路一段33號</p>
+            <p>電話：04-22917272</p>
+            <p>傳真：04-22969443</p>
+        </div>
+        <div class="footer-info">
+            <h3>關於 CU Let</h3>
+            <p>我們致力於連結在地生產者與消費者，透過儲蓄互助社的網絡，推動永續農業與在地經濟發展。</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 中華民國儲蓄互助協會. All rights reserved. 最佳瀏覽體驗：Chrome / Edge / Safari (RWD 響應式設計)</p>
+    </div>
+</footer>
+
+<script>
+    // 簡單的平滑捲動效果
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 行動版選單提醒
+    document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+        alert('行動版導覽列展開（原型展示中）');
+    });
+</script>
+
+</body>
+</html>
